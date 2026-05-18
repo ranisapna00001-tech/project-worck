@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cute Goodbye Modal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root{--card-shadow: 0 20px 40px rgba(180,120,255,0.25);} 
+      html,body{height:100%;}
+      body{font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+      .bg-soft-purple{background: radial-gradient(1200px 600px at 10% 10%, #f6e8ff 0%, transparent 20%), radial-gradient(900px 500px at 90% 90%, #fce7ff 0%, transparent 20%), linear-gradient(180deg,#f9f1ff 0%, #f2e6ff 100%);} 
+      .card-float{animation: cardFloat 6s ease-in-out infinite;}
+      @keyframes cardFloat{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+      .robot-float{animation: floaty 4s ease-in-out infinite;}
+      @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+      .glass-blur{backdrop-filter: blur(6px) saturate(120%);} 
+      .btn-glow{box-shadow: 0 6px 20px rgba(200,75,255,0.22);} 
+    </style>
+  </head>
+  <body class="bg-soft-purple min-h-screen flex items-center justify-center p-6">
+
+    <div id="modalWrap" class="relative w-full max-w-lg">
+
+      <!-- soft glow behind card -->
+      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div class="w-[520px] h-[320px] rounded-3xl" style="filter:blur(40px); background: linear-gradient(90deg, rgba(200,100,255,0.18), rgba(255,120,208,0.14));"></div>
+      </div>
+
+      <!-- Card -->
+      <div id="card" class="relative bg-white rounded-3xl p-8 pt-16 flex flex-col items-center text-center mx-auto card-float shadow-lg" style="width:480px; box-shadow: var(--card-shadow);">
+
+        <!-- Robot (overlapping) -->
+        <div class="absolute -top-12 left-1/2 transform -translate-x-1/2">
+          <div class="w-28 h-28 bg-white rounded-full flex items-center justify-center shadow-md robot-float" style="box-shadow: 0 8px 20px rgba(0,0,0,0.06);">
+            <!-- Simple robot SVG -->
+            <svg width="84" height="84" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+              <rect x="14" y="10" width="36" height="36" rx="8" fill="#F8FAFB" stroke="#E7ECF1"/>
+              <rect x="22" y="18" width="20" height="18" rx="4" fill="#FFFFFF"/>
+              <ellipse cx="32" cy="30" rx="9" ry="4.5" fill="#e6eefb" opacity="0.6"/>
+              <circle cx="26" cy="26" r="3" fill="#00B3FF" />
+              <circle cx="38" cy="26" r="3" fill="#00B3FF" />
+              <rect x="28" y="36" width="8" height="6" rx="2" fill="#eef3ff"/>
+              <path d="M20 12c0-3 3-6 6-6h12c3 0 6 3 6 6" stroke="#E6E9F2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="transparent"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Close button -->
+        <button id="closeBtn" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center shadow-sm hover:scale-105 transition-transform glass-blur">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18M6 6l12 12" stroke="#6B21A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <!-- Heading -->
+        <h1 class="mt-6 text-2xl md:text-3xl font-bold text-gray-900 leading-tight">Are you sure you want to say goodbye?</h1>
+
+        <!-- Description -->
+        <p class="mt-4 text-gray-500 text-sm md:text-base leading-relaxed px-4">We're sad to see you go!<br>If you delete your account, all your data will be wiped.<br>Are you absolutely sure you want to proceed?</p>
+
+        <!-- Buttons -->
+        <div class="mt-6 flex gap-4 items-center justify-center w-full">
+          <button id="stayBtn" class="w-44 h-12 rounded-full text-white font-semibold btn-glow transition transform hover:scale-105" style="background: linear-gradient(90deg, #c84cff, #ff4fd8);">I'll stay!</button>
+          <button id="leaveBtn" class="w-44 h-12 rounded-full bg-purple-50 text-gray-500 font-medium transition hover:bg-purple-100">Sorry..I have to go</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <script>
+      const modal = document.getElementById('card');
+      const wrap = document.getElementById('modalWrap');
+      const closeBtn = document.getElementById('closeBtn');
+      const stayBtn = document.getElementById('stayBtn');
+      const leaveBtn = document.getElementById('leaveBtn');
+
+      function closeAnimation() {
+        modal.style.transition = 'transform 360ms ease, opacity 360ms ease';
+        modal.style.transform = 'scale(0.92) translateY(20px)';
+        modal.style.opacity = '0';
+        setTimeout(() => { wrap.remove(); }, 380);
+      }
+
+      closeBtn.addEventListener('click', closeAnimation);
+      leaveBtn.addEventListener('click', () => {
+        leaveBtn.classList.add('opacity-60');
+        // simulate action then close
+        setTimeout(closeAnimation, 220);
+      });
+
+      stayBtn.addEventListener('click', () => {
+        stayBtn.animate([
+          { transform: 'translateY(0)' },
+          { transform: 'translateY(-6px)' },
+          { transform: 'translateY(0)' }
+        ], { duration: 420 });
+      });
+    </script>
+
+  </body>
+</html>
